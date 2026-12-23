@@ -7,9 +7,10 @@ export interface AppModule {
   id: string;
   title: string;
   icon: IconName;
-  /** One-line description shown on the placeholder screen. */
+  /** Where the menu sends the user. Tabs use short paths, other modules use /module/<id>. */
+  href: string;
   summary: string;
-  /** Planned features, taken from the project overview. */
+  /** Shown only by the generic placeholder screen (modules without their own screen). */
   planned: string[];
 }
 
@@ -17,115 +18,27 @@ export interface AppModule {
 export const currentUser = { name: 'Maria Santos', role: 'Instructor' };
 
 /**
- * Single registry for every module in the workspace.
- * The menu list, the placeholder screens and the tab shortcuts all read from here,
- * so adding a module means adding one entry to this array.
+ * Single registry for every module. The burger menu reads this list.
+ * To add a module: add an entry here, then create its route file.
  */
 export const MODULES: AppModule[] = [
-  {
-    id: 'dashboard',
-    title: 'Dashboard',
-    icon: 'grid',
-    summary: 'A snapshot of trainees, batches and examination progress.',
-    planned: [
-      'Summary cards: trainees, batches, examinations processed',
-      'Average mock exam score trend',
-      'Recent examinations and activity feed',
-    ],
-  },
-  {
-    id: 'trainees',
-    title: 'Trainees',
-    icon: 'users',
-    summary: 'Trainee records and their examination history.',
-    planned: [
-      'Trainee profiles and batch assignment',
-      'Per-trainee score history',
-      'Historical data used to train the pass-prediction models',
-    ],
-  },
-  {
-    id: 'batches',
-    title: 'Training Batches',
-    icon: 'layers',
-    summary: 'Manage ACTION training batches and their schedules.',
-    planned: [
-      'Create and edit batches',
-      'Batch rosters and progress overview',
-      'Compare performance across batches',
-    ],
-  },
-  {
-    id: 'examinations',
-    title: 'Examinations',
-    icon: 'file-text',
-    summary: 'Create examinations and let AI extract and analyze the questions.',
-    planned: [
-      'Upload examination files',
-      'AI extraction and analysis of questions',
-      'Answer key setup and review',
-      'Examination status: draft, for review, completed, approved',
-    ],
-  },
-  {
-    id: 'scanner',
-    title: 'Answer Sheet Scanner',
-    icon: 'maximize',
-    summary: 'Capture answer sheets with the phone camera and check them automatically.',
-    planned: [
-      'Camera capture of trainee answer sheets',
-      'Optical mark recognition (OMR) to read answers',
-      'Automatic checking and scoring',
-      'Manual review of unclear marks',
-    ],
-  },
-  {
-    id: 'analytics',
-    title: 'Examination Analytics',
-    icon: 'bar-chart-2',
-    summary: 'Find out which questions and topics trainees miss most often.',
-    planned: [
-      'Frequently missed questions and topics',
-      'Score distribution per examination',
-      'Performance trends over time',
-    ],
-  },
-  {
-    id: 'predictions',
-    title: 'Predictions',
-    icon: 'trending-up',
-    summary: 'Estimate each trainee\u2019s likelihood of passing PhilNITS FE Subject A and Subject B.',
-    planned: [
-      'Machine learning models trained on historical outcomes',
-      'Pass likelihood per trainee for Subject A and Subject B',
-      'Flag trainees who need extra support',
-    ],
-  },
-  {
-    id: 'reports',
-    title: 'Reports',
-    icon: 'clipboard',
-    summary: 'Consolidated examination records, ready to share or export.',
-    planned: [
-      'Generate reports per examination, batch or trainee',
-      'Replace manual spreadsheet encoding',
-      'Export to PDF and spreadsheet formats',
-    ],
-  },
+  { id: 'dashboard', title: 'Dashboard', icon: 'grid', href: '/', summary: 'Overview of trainees, batches and examinations.', planned: [] },
+  { id: 'trainees', title: 'Trainees', icon: 'users', href: '/module/trainees', summary: 'Trainee records.', planned: [] },
+  { id: 'batches', title: 'Training Batches', icon: 'layers', href: '/module/batches', summary: 'ACTION training batches.', planned: [] },
+  { id: 'examinations', title: 'Examinations', icon: 'file-text', href: '/exams', summary: 'Create examinations, enter scores and extract questions.', planned: [] },
+  { id: 'scanner', title: 'Answer Sheet Scanner', icon: 'maximize', href: '/scan', summary: 'Capture answer sheets with the camera.', planned: [] },
+  { id: 'analytics', title: 'Examination Analytics', icon: 'bar-chart-2', href: '/results', summary: 'Missed questions and score distribution.', planned: [] },
+  { id: 'predictions', title: 'Predictions', icon: 'trending-up', href: '/module/predictions', summary: 'Pass likelihood for PhilNITS FE Subject A and B.', planned: [] },
+  { id: 'reports', title: 'Reports', icon: 'clipboard', href: '/module/reports', summary: 'Export consolidated examination records.', planned: [] },
   {
     id: 'users',
     title: 'User Management',
     icon: 'shield',
+    href: '/module/users',
     summary: 'Manage who can use the system and what they can do.',
     planned: ['Instructor and admin accounts', 'Roles and permissions', 'Activity audit trail'],
   },
-  {
-    id: 'settings',
-    title: 'Settings',
-    icon: 'sliders',
-    summary: 'Application preferences and configuration.',
-    planned: ['Profile and preferences', 'Examination defaults', 'Data and privacy options'],
-  },
+  { id: 'settings', title: 'Settings', icon: 'sliders', href: '/module/settings', summary: 'Backend connection and data tools.', planned: [] },
 ];
 
 export function getModule(id: string | undefined): AppModule | undefined {

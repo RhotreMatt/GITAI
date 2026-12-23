@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 
+import { useMenu } from './MenuContext';
 import { colors } from '../theme';
 
 interface Props {
@@ -12,13 +13,14 @@ interface Props {
 
 export default function TopBar({ title, showBack }: Props) {
   const router = useRouter();
+  const { open } = useMenu();
 
   return (
     <View style={styles.bar}>
       <View style={styles.left}>
         {showBack && (
           <Pressable
-            onPress={() => router.back()}
+            onPress={() => (router.canGoBack() ? router.back() : router.navigate('/' as never))}
             hitSlop={10}
             accessibilityLabel="Go back"
             style={styles.back}
@@ -28,12 +30,8 @@ export default function TopBar({ title, showBack }: Props) {
         )}
         <Text style={styles.title}>{title}</Text>
       </View>
-      {/* The menu icon takes the user back to the Workspace Menu (home tab). */}
-      <Pressable
-        onPress={() => router.navigate('/')}
-        hitSlop={10}
-        accessibilityLabel="Open workspace menu"
-      >
+      {/* The burger button opens the slide-over menu with every module. */}
+      <Pressable onPress={open} hitSlop={10} accessibilityLabel="Open menu">
         <Feather name="menu" size={22} color={colors.text} />
       </Pressable>
     </View>
